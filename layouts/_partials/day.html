@@ -29,13 +29,15 @@
   </div>
   {{- end }}
   {{- with $items }}
-  <ol class="news">
-    {{- range . }}
-    <li>
-      <a href="{{ .url }}" rel="noopener">{{ .title }}</a>
-      <p><i class="t{{ partial "tone.html" .source }}"></i>{{ .source }}, <time datetime="{{ .time }}">{{ dateFormat "15:04" .time }}</time></p>
-    </li>
-    {{- end }}
-  </ol>
+  {{- $all := . }}
+  <div class="also">
+    <h3>Reported elsewhere</h3>
+    {{- range (site.GetPage "/categories").Pages.ByWeight }}
+    {{- with where $all "category" .Title }}
+    <h4>{{ (index . 0).category }}</h4>
+    {{ partial "headlines.html" . }}
+    {{- end }}{{ end }}
+    {{- with where $all "category" "in" (slice nil "" "Other") }}<h4>Other news</h4>{{ partial "headlines.html" . }}{{ end }}
+  </div>
   {{- end }}
 </section>

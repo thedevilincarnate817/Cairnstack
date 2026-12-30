@@ -1,0 +1,6 @@
+# Search engines, news readers and AI crawlers are all welcome.
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}
+Sitemap: {{ "news-sitemap.xml" | absURL }}

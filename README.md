@@ -14,7 +14,7 @@ Daily cyber security news at https://cairnstack.uk. A static [Hugo](https://gohu
 
 Go to `/admin/` and sign in with a fine-grained GitHub token limited to this repository, with **Contents: read and write**. Every save is a commit, and goes live in a few minutes.
 
-- **Posts**: your own articles
+- **News stories**: your own articles. New stories start as drafts; switch Draft off to publish
 - **Daily briefings**: add your take, or hide a headline
 - **News sources**: add or remove feeds
 

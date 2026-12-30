@@ -5,14 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>{{ if .IsHome }}{{ site.Title }}: daily cyber security news{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
-  {{- $desc := or .Params.summary site.Params.description }}
+  {{- $brief := and .IsPage (eq .Section "briefing") }}
+  {{- $title := .Title }}{{ if .IsHome }}{{ $title = "Daily cyber security news" }}{{ else if $brief }}{{ $title = printf "Cyber security news, %s" .Title }}{{ else if eq .Kind "term" }}{{ $title = printf "%s: cyber security news" .Title }}{{ end }}
+  {{- $desc := or .Description .RawSummary site.Params.description }}
+  {{- if $brief }}{{ $desc = printf "%d cyber security headlines and %d newly exploited vulnerabilities from %s." (len (where .Params.headlines "hidden" "ne" true)) (len (or .Params.exploited slice)) .Title }}{{ end }}
+  {{- $card := partial "card.html" . }}
+  {{- $story := and .IsPage (eq .Section "news") }}
+  <title>{{ $title }}{{ if not $story }} | {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ $desc }}">
-  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta name="robots" content="{{ if or $brief (eq .Kind "404") }}noindex, follow{{ else }}index, follow, max-image-preview:large, max-snippet:-1{{ end }}">
+  <meta name="theme-color" content="#f0f3f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141b1e" media="(prefers-color-scheme: dark)">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="{{ if $story }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $desc }}">
-  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $card }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ if $story }}{{ .Title }}{{ else }}Cairnstack, daily cyber security news{{ end }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {{- if $story }}
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+  <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
+  {{- range .GetTerms "categories" }}
+  <meta property="article:section" content="{{ .Title }}">{{ end }}
+  {{- range .Params.tags }}
+  <meta property="article:tag" content="{{ . }}">{{ end }}
+  {{- end }}
+  {{ partial "schema.html" . }}
   <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | relURL }}">
   <link rel="preload" href="{{ "fonts/schibsted-grotesk.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
@@ -23,17 +48,20 @@
   <header class="top">
     <a class="brand" href="{{ "/" | relURL }}"><img src="{{ "favicon.svg" | relURL }}" alt="" width="30" height="30">{{ site.Title }}</a>
     <nav aria-label="Main">
+      <a href="{{ "news/" | relURL }}">News</a>
       <a href="{{ "briefing/" | relURL }}">Archive</a>
-      {{- if (where site.RegularPages "Section" "posts") }}
-      <a href="{{ "posts/" | relURL }}">Posts</a>
-      {{- end }}
       <a href="{{ "about/" | relURL }}">About</a>
       <a href="{{ "index.xml" | relURL }}">RSS</a>
+    </nav>
+    <nav class="topics" aria-label="Topics">
+      {{- range (site.GetPage "/categories").Pages.ByWeight }}
+      <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>
+      {{- end }}
     </nav>
   </header>
   <main id="main">{{ block "main" . }}{{ end }}</main>
   <footer>
-    <p>Headlines link to the publications that reported them. <a href="{{ "about/" | relURL }}">How this works</a></p>
+    <p>Stories are written from primary sources, which are listed on each one. <a href="{{ "about/" | relURL }}">How we work</a></p>
   </footer>
 </body>
 </html>

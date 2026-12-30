@@ -1,1 +1,8 @@
-{{ define "main" }}<h1>{{ .Title }}</h1>{{ partial "postlist.html" .Pages.ByDate.Reverse }}{{ end }}
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p class="lede">{{ .Description }}</p>
+{{- with .Pages.ByDate.Reverse }}{{ partial "stories.html" . }}{{ end }}
+{{- $rows := slice }}{{ $name := .Title }}
+{{- range first 7 (where site.RegularPages "Section" "briefing").ByDate.Reverse }}{{ range where .Params.headlines "category" $name }}{{ if ne .hidden true }}{{ $rows = $rows | append . }}{{ end }}{{ end }}{{ end }}
+{{- with $rows }}<section class="also"><h2>Reported elsewhere this week</h2>{{ partial "headlines.html" (first 40 .) }}</section>{{ end }}
+{{ end }}

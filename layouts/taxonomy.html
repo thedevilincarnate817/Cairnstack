@@ -1,1 +1,1 @@
-{{ define "main" }}<h1>{{ .Title }}</h1><ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
+{{ define "main" }}<h1>{{ .Title }}</h1><ul class="stories">{{ range .Pages.ByWeight }}<li><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Description }}</p></li>{{ end }}</ul>{{ end }}

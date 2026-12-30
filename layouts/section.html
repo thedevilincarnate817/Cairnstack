@@ -5,5 +5,5 @@
 {{- range .RegularPages.ByDate.Reverse.GroupByDate "January 2006" }}
 <section><h2>{{ .Key }}</h2>{{ partial "daylist.html" .Pages }}</section>
 {{- end }}
-{{- else }}{{ with .RegularPages.ByDate.Reverse }}{{ partial "postlist.html" . }}{{ else }}<p>Nothing here yet.</p>{{ end }}{{ end }}
+{{- else }}{{ with .RegularPages.ByDate.Reverse }}{{ partial "stories.html" . }}{{ else }}<p>Nothing here yet.</p>{{ end }}{{ end }}
 {{ end }}

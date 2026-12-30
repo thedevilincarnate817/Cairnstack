@@ -1,0 +1,9 @@
+{{- /* Share image: the story's headline on the Cairnstack card. */ -}}
+{{- $url := absURL "share.png" -}}
+{{- if and .IsPage (eq .Section "news") -}}
+  {{- $font := resources.Get "card-font.ttf" -}}
+  {{- $opts := dict "color" "#e6ecec" "size" 68 "linespacing" 14 "x" 64 "y" 190 "font" $font -}}
+  {{- $img := (resources.Get "card.png") | images.Filter (images.Text .Title $opts) -}}
+  {{- $url = ($img.Resize "1200x png").Permalink -}}
+{{- end -}}
+{{- return $url -}}

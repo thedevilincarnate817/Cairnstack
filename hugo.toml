@@ -3,18 +3,29 @@ locale = "en-GB"
 title = "Cairnstack"
 timeZone = "Europe/London"
 enableRobotsTXT = true
+enableGitInfo = false
 
 [params]
-  description = "Daily cyber security news: the headlines, what is being exploited, and where to read more."
+  description = "Daily cyber security news for the UK: vulnerabilities, data breaches and malware explained, with clear advice on what to do."
 
 [taxonomies]
-  tag = "tags"
+  category = "categories"
+
+[permalinks.term]
+  categories = "/topics/:contentbasename/"
+[permalinks.taxonomy]
+  categories = "/topics/"
+
+[outputFormats.newssitemap]
+  mediaType = "application/xml"
+  baseName = "news-sitemap"
+  notAlternative = true
 
 [outputs]
-  home = ["html", "rss"]
+  home = ["html", "rss", "newssitemap"]
   section = ["html"]
   taxonomy = ["html"]
-  term = ["html"]
+  term = ["html", "rss"]
 
 [markup.goldmark.renderer]
   unsafe = false

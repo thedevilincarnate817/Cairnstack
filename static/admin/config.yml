@@ -9,20 +9,30 @@ media_folder: static/images
 public_folder: /images
 
 collections:
-  - name: posts
-    label: Posts
-    label_singular: Post
-    folder: content/posts
+  - name: news
+    label: News stories
+    label_singular: Story
+    folder: content/news
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    preview_path: "posts/{{year}}-{{month}}-{{day}}-{{slug}}/"
+    slug: "{{slug}}"
+    preview_path: "news/{{slug}}/"
     fields:
-      - { name: title, label: Title, widget: string }
-      - { name: date, label: Date, widget: datetime, default: "{{now}}" }
-      - { name: summary, label: Summary, widget: text, hint: "One or two sentences, shown on the home page." }
-      - { name: tags, label: Tags, widget: list, required: false }
-      - { name: draft, label: "Draft (not published)", widget: boolean, default: false }
-      - { name: body, label: Body, widget: markdown }
+      - { name: title, label: Headline, widget: string, hint: "Under 70 characters shows in full on Google." }
+      - { name: date, label: Published, widget: datetime, default: "{{now}}" }
+      - { name: lastmod, label: "Last updated (only if you change the facts)", widget: datetime, required: false, default: "" }
+      - { name: summary, label: Summary, widget: text, hint: "Shown under the headline and in the RSS feed." }
+      - { name: description, label: "Search description", widget: string, pattern: ["^.{50,160}$", "Use 50 to 160 characters"], hint: "What Google shows under the headline." }
+      - { name: categories, label: Topic, widget: select, multiple: true, min: 1, max: 1, options: ["Vulnerabilities", "Data breaches", "Malware", "Cybercrime", "Policy", "Research"] }
+      - { name: tags, label: Keywords, widget: list, required: false }
+      - name: sources
+        label: Sources
+        widget: list
+        summary: "{{name}}"
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: url, label: Link, widget: string }
+      - { name: draft, label: "Draft (not published)", widget: boolean, default: true }
+      - { name: body, label: Story, widget: markdown }
 
   - name: briefing
     label: Daily briefings
@@ -46,6 +56,7 @@ collections:
           - { name: title, label: Headline, widget: string }
           - { name: url, label: Link, widget: string }
           - { name: source, label: Source, widget: string }
+          - { name: category, label: Topic, widget: select, options: ["Vulnerabilities", "Data breaches", "Malware", "Cybercrime", "Policy", "Research", "Other"] }
           - { name: time, label: Published, widget: string }
           - { name: hidden, label: Hide, widget: boolean, default: false }
       - name: exploited

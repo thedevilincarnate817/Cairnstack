@@ -25,6 +25,16 @@ KEV = ("https://raw.githubusercontent.com/cisagov/kev-data/develop/"
 UA = "CairnstackBot/1.0 (+https://cairnstack.uk/about/)"
 LOOKBACK_DAYS = 3
 MAX_BYTES = 10 * 1024 * 1024
+SKIP = re.compile(r"^(ISC Stormcast|Webinar:|\[Webinar\])", re.I)
+# First match wins. Editors can correct a headline's topic in the CMS.
+TOPICS = [
+    ("Malware", r"malware|ransomware|stealer|trojan|backdoor|botnet|spyware|worm\b|infected|rootkit|\brat\b|malicious (npm|package|code|extension)"),
+    ("Cybercrime", r"indict|arrest|sentenc|extradit|phish|scam|fraud|fake |charged|dismantl|lazarus|murder"),
+    ("Policy", r"\blaws?\b|legislat|regulat|\bfine[ds]?\b|\bban(s|ned)?\b|emergency|sanction|\bbill\b|government"),
+    ("Data breaches", r"breach|stole|steals|leak|hacked|\bhack\b|exposed|data theft"),
+    ("Vulnerabilities", r"vulnerab|flaw|patch|cve-|zero-day|0-day|exploit|\brce\b|\bbugs?\b|bypass|escape"),
+    ("Research", r"honeypot|framework|research|guidance|\bhow \b|what happens|migration|released"),
+]
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
@@ -48,6 +58,13 @@ def clean(text, limit=300):
 def clean_title(text):
     # SANS ISC ends every title with ", (Tue, Dec 29th)".
     return re.sub(r",? \([A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2}[a-z]{2}\)$", "", clean(text))
+
+
+def topic(title):
+    for name, pattern in TOPICS:
+        if re.search(pattern, title, re.I):
+            return name
+    return "Other"
 
 
 def parse_time(text):
@@ -80,8 +97,9 @@ def parse_feed(body, source):
                               or node.findtext(ATOM + "updated"))
         except (TypeError, ValueError):
             continue
-        if title and urlsplit(link).scheme in ("http", "https"):
+        if title and not SKIP.match(title) and urlsplit(link).scheme in ("http", "https"):
             yield when, {"title": title, "url": link, "source": source,
+                         "category": topic(title),
                          "time": when.isoformat(timespec="seconds"), "hidden": False}
 
 
@@ -103,6 +121,9 @@ def main():
     pages = {d: load(d) for d in days}
     before = {d: json.dumps(p[0]) for d, p in pages.items()}
     seen = {i["url"] for m, _ in pages.values() for i in m["headlines"]}
+    for meta, _ in pages.values():
+        for item in meta["headlines"]:
+            item.setdefault("category", topic(item["title"]))
     ok = failed = 0
 
     for feed in json.loads((ROOT / "data/feeds.json").read_text("utf-8"))["feeds"]:

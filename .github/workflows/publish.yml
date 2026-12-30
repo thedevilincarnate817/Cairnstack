@@ -61,12 +61,19 @@ jobs:
       - run: tools/fetch-cms.sh
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - run: hugo --minify --baseURL "${BASE_URL}/"
+      - run: hugo --minify --baseURL "${BASE_URL/http:/https:}/"
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: public
+      - name: List recent stories
+        id: recent
+        run: |
+          urls="$(grep -oE '<loc>[^<]+' public/news-sitemap.xml | cut -c6- | jq -Rnc '[inputs]')"
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
+    outputs:
+      urls: ${{ steps.recent.outputs.urls }}
 
   deploy:
     name: Deploy
@@ -83,3 +90,12 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Tell Bing and other IndexNow search engines about new stories
+        if: ${{ github.event_name == 'push' && needs.build.outputs.urls != '[]' }}
+        continue-on-error: true
+        env:
+          URLS: ${{ needs.build.outputs.urls }}
+          KEY: aace4d1bc14d5fcdacc505712b1f4e58 # public by design, matches the file of the same name
+        run: |
+          jq -nc --arg k "$KEY" --argjson u "$URLS" '{host:"cairnstack.uk",key:$k,urlList:$u}' |
+            curl -fsS --max-time 30 -H 'Content-Type: application/json' --data-binary @- https://api.indexnow.org/indexnow

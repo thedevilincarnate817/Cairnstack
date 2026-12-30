@@ -1,0 +1,5 @@
+<ul class="news">
+  {{- range . }}
+  <li><a href="{{ .url }}" rel="noopener">{{ .title }}</a> <span><i class="t{{ partial "tone.html" .source }}"></i>{{ .source }}, <time datetime="{{ .time }}">{{ dateFormat "15:04" .time }}</time></span></li>
+  {{- end }}
+</ul>
