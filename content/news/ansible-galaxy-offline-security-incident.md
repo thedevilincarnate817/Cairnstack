@@ -1,6 +1,6 @@
 ---
 title: "Ansible Galaxy stays offline after security incident"
-date: 2026-12-30T13:30:00+00:00
+date: 2026-12-30T14:01:00+00:00
 summary: "The public registry for Ansible automation code has been down since 26 December. Researchers say an intruder ran code on its servers three weeks earlier and reached user tokens."
 description: "Ansible Galaxy is offline after a security incident. What is confirmed, what researchers claim, and how to check collections downloaded since 7 December."
 categories:

@@ -1,6 +1,6 @@
 ---
 title: "Citrix breach: what Endpoint Management cloud customers must do"
-date: 2026-12-30T13:40:00+00:00
+date: 2026-12-30T14:02:00+00:00
 summary: "An attacker copied customer data from Citrix Endpoint Management on Christmas Eve. Citrix wants all cloud customers to replace the credentials they stored there, even if it has not contacted them."
 description: "Citrix says an attacker copied customer data from Endpoint Management cloud on 24 December. What was taken and which credentials to replace."
 categories:

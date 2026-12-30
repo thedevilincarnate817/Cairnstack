@@ -1,6 +1,6 @@
 ---
 title: "W3C breach: flaw in web validator joins exploited list"
-date: 2026-12-30T13:10:00+00:00
+date: 2026-12-30T13:59:00+00:00
 summary: "The bug used to break into the World Wide Web Consortium is now on the US list of exploited vulnerabilities. Anyone hosting their own copy of the Nu HTML Checker should update it."
 description: "Attackers used CVE-2026-161211 in the Nu HTML Checker to breach W3C. What was accessed, who needs to update and what W3C account holders should do."
 categories:
