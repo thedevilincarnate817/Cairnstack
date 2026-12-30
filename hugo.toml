@@ -1,0 +1,20 @@
+baseURL = "https://cairnstack.uk/"
+locale = "en-GB"
+title = "Cairnstack"
+timeZone = "Europe/London"
+enableRobotsTXT = true
+
+[params]
+  description = "Daily cyber security news: the headlines, what is being exploited, and where to read more."
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html"]
+  taxonomy = ["html"]
+  term = ["html"]
+
+[markup.goldmark.renderer]
+  unsafe = false

@@ -1,0 +1,4 @@
+{{- /* A steady colour number for each source, from its place in data/feeds.json. */ -}}
+{{- $n := 0 -}}
+{{- range $i, $f := hugo.Data.feeds.feeds }}{{ if eq $f.name $ }}{{ $n = add (mod $i 7) 1 }}{{ end }}{{ end -}}
+{{- return $n -}}

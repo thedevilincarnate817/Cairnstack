@@ -1,0 +1,9 @@
+{{- /* Stories per source for one day, most first. */ -}}
+{{- $counts := dict -}}
+{{- range where .Params.headlines "hidden" "ne" true -}}
+  {{- $counts = merge $counts (dict .source (add 1 (index $counts .source | default 0))) -}}
+{{- end -}}
+{{- $rows := slice -}}
+{{- range $name, $n := $counts }}{{ $rows = $rows | append (dict "name" $name "n" $n "tone" (partial "tone.html" $name)) }}{{ end -}}
+{{- with .Params.exploited }}{{ $rows = $rows | append (dict "name" "CISA exploited list" "n" (len .) "tone" "k") }}{{ end -}}
+{{- return (sort $rows "n" "desc") -}}

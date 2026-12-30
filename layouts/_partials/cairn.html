@@ -1,0 +1,12 @@
+{{- /* The day's cairn: one stone per source, wider for more stories. */ -}}
+{{- $rows := partial "tally.html" . -}}
+{{- $h := add 4 (mul 17 (len $rows)) -}}
+{{- $max := 1 -}}{{- with index $rows 0 }}{{ $max = .n }}{{ end -}}
+{{- $nudge := slice 0 3 -3 2 -2 3 -1 -}}
+<svg class="cairn" viewBox="0 0 120 {{ $h }}" aria-hidden="true" focusable="false">
+{{- range $i, $r := $rows }}
+  {{- $w := add 26 (mul 86.0 (div (float $r.n) $max)) }}
+  {{- $x := add (sub 60 (div $w 2)) (index $nudge (mod $i 7)) }}
+  <rect class="t{{ $r.tone }}" x="{{ printf "%.1f" $x }}" y="{{ sub $h (add 18 (mul 17 $i)) }}" width="{{ printf "%.1f" $w }}" height="16" rx="{{ cond (modBool $i 2) 7 8 }}" ry="{{ cond (modBool $i 2) 8 7 }}"/>
+{{- end }}
+</svg>

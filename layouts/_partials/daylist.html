@@ -1,0 +1,5 @@
+<ul class="days">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}">{{ partial "cairn.html" . }}<span><b>{{ .Title }}</b>{{ len (where .Params.headlines "hidden" "ne" true) }} headlines{{ with .Params.exploited }}, {{ len . }} exploited{{ end }}</span></a></li>
+  {{- end }}
+</ul>

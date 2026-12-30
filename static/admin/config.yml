@@ -1,0 +1,83 @@
+backend:
+  name: github
+  repo: thedevilincarnate817/cairnstack
+  branch: main
+  auth_methods: [token]
+
+site_url: https://cairnstack.uk
+media_folder: static/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: content/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "posts/{{year}}-{{month}}-{{day}}-{{slug}}/"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, default: "{{now}}" }
+      - { name: summary, label: Summary, widget: text, hint: "One or two sentences, shown on the home page." }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: draft, label: "Draft (not published)", widget: boolean, default: false }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: briefing
+    label: Daily briefings
+    label_singular: Briefing
+    folder: content/briefing
+    format: json-frontmatter
+    create: false
+    delete: false
+    sortable_fields: [date]
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime }
+      - name: headlines
+        label: Headlines
+        widget: list
+        collapsed: true
+        summary: "{{title}}"
+        hint: "Switch on Hide to remove a headline. A deleted one would be collected again."
+        fields:
+          - { name: title, label: Headline, widget: string }
+          - { name: url, label: Link, widget: string }
+          - { name: source, label: Source, widget: string }
+          - { name: time, label: Published, widget: string }
+          - { name: hidden, label: Hide, widget: boolean, default: false }
+      - name: exploited
+        label: Exploited vulnerabilities
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{cve}} {{product}}"
+        fields:
+          - { name: cve, label: CVE, widget: string }
+          - { name: product, label: Product, widget: string }
+          - { name: summary, label: Summary, widget: text }
+          - { name: ransomware, label: Known ransomware use, widget: boolean, default: false }
+      - { name: body, label: "Your take (optional, shown above the headlines)", widget: markdown, required: false }
+
+  - name: settings
+    label: Site
+    files:
+      - name: feeds
+        label: News sources
+        file: data/feeds.json
+        fields:
+          - name: feeds
+            label: Sources
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: url, label: "RSS or Atom address (https)", widget: string, pattern: ["^https://", "Must start with https://"] }
+      - name: about
+        label: About page
+        file: content/about.md
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: body, label: Body, widget: markdown }

@@ -1,0 +1,41 @@
+{{- $page := .page -}}
+{{- $items := where $page.Params.headlines "hidden" "ne" true -}}
+<section class="day">
+  <header class="day-head">
+    <div>
+      {{ if .top }}<h1>{{ $page.Title }}</h1>{{ else }}<h2 class="big"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>{{ end }}
+      <ul class="tally">
+        {{- range partial "tally.html" $page }}
+        <li><i class="t{{ .tone }}"></i>{{ .name }} <b>{{ .n }}</b></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{ partial "cairn.html" $page }}
+  </header>
+  {{- with $page.Content }}<div class="prose take">{{ . }}</div>{{ end }}
+  {{- with $page.Params.exploited }}
+  <div class="kev">
+    <h3>Newly confirmed as exploited</h3>
+    <ul>
+      {{- range . }}
+      <li>
+        <details>
+          <summary><span class="cve">{{ .cve }}</span> <span>{{ .product }}{{ if .ransomware }} <em>Used by ransomware</em>{{ end }}</span></summary>
+          <p>{{ .summary }} <a href="https://nvd.nist.gov/vuln/detail/{{ .cve }}" rel="noopener">See it on NVD</a></p>
+        </details>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+  {{- with $items }}
+  <ol class="news">
+    {{- range . }}
+    <li>
+      <a href="{{ .url }}" rel="noopener">{{ .title }}</a>
+      <p><i class="t{{ partial "tone.html" .source }}"></i>{{ .source }}, <time datetime="{{ .time }}">{{ dateFormat "15:04" .time }}</time></p>
+    </li>
+    {{- end }}
+  </ol>
+  {{- end }}
+</section>

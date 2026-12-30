@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{{ if .IsHome }}{{ site.Title }}: daily cyber security news{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  {{- $desc := or .Params.summary site.Params.description }}
+  <meta name="description" content="{{ $desc }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | relURL }}">
+  <link rel="preload" href="{{ "fonts/schibsted-grotesk.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="{{ "/" | relURL }}"><img src="{{ "favicon.svg" | relURL }}" alt="" width="30" height="30">{{ site.Title }}</a>
+    <nav aria-label="Main">
+      <a href="{{ "briefing/" | relURL }}">Archive</a>
+      {{- if (where site.RegularPages "Section" "posts") }}
+      <a href="{{ "posts/" | relURL }}">Posts</a>
+      {{- end }}
+      <a href="{{ "about/" | relURL }}">About</a>
+      <a href="{{ "index.xml" | relURL }}">RSS</a>
+    </nav>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer>
+    <p>Headlines link to the publications that reported them. <a href="{{ "about/" | relURL }}">How this works</a></p>
+  </footer>
+</body>
+</html>

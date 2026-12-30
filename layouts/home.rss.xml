@@ -1,0 +1,24 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ site.Params.description }}</description>
+    <language>en-gb</language>
+    {{ with .OutputFormats.Get "RSS" }}{{ printf "<atom:link href=%q rel=\"self\" type=\"application/rss+xml\"/>" .Permalink | safeHTML }}{{ end }}
+    {{- range first 30 (where site.RegularPages "Section" "in" (slice "briefing" "posts")).ByDate.Reverse }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid>{{ .Permalink }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      {{- if eq .Section "posts" }}
+      <description>{{ .Params.summary }}</description>
+      {{- else }}
+      {{- $list := "" }}{{ range where .Params.headlines "hidden" "ne" true }}{{ $list = printf "%s<li><a href=\"%s\">%s</a> (%s)</li>" $list (htmlEscape .url) (htmlEscape .title) (htmlEscape .source) }}{{ end }}
+      <description>{{ printf "<ul>%s</ul>" $list | transform.XMLEscape | safeHTML }}</description>
+      {{- end }}
+    </item>
+    {{- end }}
+  </channel>
+</rss>

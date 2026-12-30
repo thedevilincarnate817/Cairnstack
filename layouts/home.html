@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- $days := (where site.RegularPages "Section" "briefing").ByDate.Reverse }}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{- with $posts }}
+<section class="own"><h2>From Cairnstack</h2>{{ partial "postlist.html" (first 3 .) }}</section>
+{{- end }}
+{{- range $i, $d := first 2 $days }}{{ partial "day.html" (dict "page" $d "top" (eq $i 0)) }}
+{{- else }}
+<h1>Daily cyber security news</h1><p>The first briefing is on its way.</p>
+{{- end }}
+{{- with first 7 (after 2 $days) }}
+<section><h2>Earlier days</h2>{{ partial "daylist.html" . }}<p><a href="{{ "briefing/" | relURL }}">See the full archive</a></p></section>
+{{- end }}
+{{ end }}
