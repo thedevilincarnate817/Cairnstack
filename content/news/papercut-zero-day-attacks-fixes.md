@@ -1,6 +1,7 @@
 ---
 title: "PaperCut fixes seven flaws after attacks on print servers"
 date: 2026-12-30T14:03:00+00:00
+lastmod: 2026-12-31T09:00:00+00:00
 summary: "Attackers combined up to four PaperCut NG and MF flaws to take over print servers exposed to the internet. Fixes are out, but updating will not remove an intruder who is already in."
 description: "PaperCut NG and MF 26.0.8 and 25.0.15 fix seven flaws after attacks on internet-facing print servers. Who is affected and what to check now."
 categories:
@@ -12,6 +13,8 @@ tags:
   - "zero-day"
   - "print servers"
 sources:
+  - name: "CISA Known Exploited Vulnerabilities catalogue"
+    url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
   - name: "PaperCut security bulletin, 29 December 2026"
     url: "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
   - name: "Tenable: PaperCut zero-day FAQ"
@@ -22,6 +25,8 @@ draft: false
 PaperCut has released fixes for seven vulnerabilities in its NG and MF print management software, days after warning customers that internet-facing servers were under attack. Every version on Windows, Linux and macOS is affected.
 
 The attacks were targeted and few in number, according to the company. They linked as many as four flaws over several steps to run code on the Application Server, the machine at the centre of a PaperCut installation. PaperCut has not confirmed that all seven flaws were used.
+
+**Update, 31 December:** CISA has added four of the seven to its list of vulnerabilities known to be exploited: CVE-2026-94182, CVE-2026-160616, CVE-2026-160618 and CVE-2026-160619. PaperCut has also published advice for customers on version 24 who cannot upgrade straight away.
 
 ## The two most serious flaws
 
