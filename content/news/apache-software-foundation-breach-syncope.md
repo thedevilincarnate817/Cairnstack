@@ -1,6 +1,6 @@
 ---
 title: "Apache breached through public demo with admin access"
-date: 2026-12-31T09:01:00+00:00
+date: 2026-12-31T09:02:00+00:00
 summary: "The Apache Software Foundation says an intruder reached internal systems and backups through a demo of its Syncope software. It does not believe any project code was changed."
 description: "An intruder reached Apache Software Foundation systems through a public Syncope demo. What was accessed, and what Syncope users must do now."
 categories:

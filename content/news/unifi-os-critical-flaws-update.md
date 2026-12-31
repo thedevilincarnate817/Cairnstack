@@ -1,6 +1,6 @@
 ---
 title: "Update UniFi routers and gateways now: ten flaws fixed"
-date: 2026-12-31T09:03:00+00:00
+date: 2026-12-31T09:04:00+00:00
 summary: "Ubiquiti has fixed ten flaws in the software behind its UniFi routers, cameras and storage. One can let someone on the network in without a password."
 description: "Ubiquiti has fixed ten UniFi OS flaws, three of them critical. Which routers, gateways, recorders and storage need updating, and to which version."
 categories:

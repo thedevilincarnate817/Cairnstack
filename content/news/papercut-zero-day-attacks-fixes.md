@@ -1,7 +1,7 @@
 ---
 title: "PaperCut fixes seven flaws after attacks on print servers"
 date: 2026-12-30T14:03:00+00:00
-lastmod: 2026-12-31T09:00:00+00:00
+lastmod: 2026-12-31T09:06:00+00:00
 summary: "Attackers combined up to four PaperCut NG and MF flaws to take over print servers exposed to the internet. Fixes are out, but updating will not remove an intruder who is already in."
 description: "PaperCut NG and MF 26.0.8 and 25.0.15 fix seven flaws after attacks on internet-facing print servers. Who is affected and what to check now."
 categories:

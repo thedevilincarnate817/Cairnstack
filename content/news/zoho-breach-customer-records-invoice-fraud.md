@@ -1,6 +1,6 @@
 ---
 title: "Zoho breach puts customers at risk of invoice fraud"
-date: 2026-12-31T09:02:00+00:00
+date: 2026-12-31T09:03:00+00:00
 summary: "Attackers tricked two Zoho employees and copied customer records, which may include invoices and renewal details. Finance teams should be on guard for convincing fake bills."
 description: "Zoho says attackers copied customer records after compromising two staff accounts. What may be exposed, what is not, and how to spot fake invoices."
 categories:

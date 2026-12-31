@@ -1,6 +1,6 @@
 ---
 title: "US sets 2027 cut-off for widely used encryption"
-date: 2026-12-31T09:05:00+00:00
+date: 2026-12-31T09:06:00+00:00
 summary: "US agencies say discoveries made by AI labs put some common encryption at risk, and have brought forward the dates for replacing it. The UK is keeping its own timetable."
 description: "NIST will disallow P-256 and Ed25519 for new use after 2027, citing AI discoveries and quantum computing. What it means for UK organisations."
 categories:
